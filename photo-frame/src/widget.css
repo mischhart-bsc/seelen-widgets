@@ -1,0 +1,19 @@
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+#bilderrahmen { position: fixed; inset: 0; overflow: hidden; user-select: none; opacity: var(--br-opacity, 1); transition: opacity .25s; touch-action: none; }
+#bilderrahmen[data-mouse="free"] { cursor: grab; }
+#bilderrahmen[data-moving] { cursor: grabbing; }
+#bilderrahmen[data-mouse="ghost"][data-hover] { opacity: .12; }
+
+.br-handle { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid #2f6fed; box-shadow: 0 1px 5px rgba(0, 0, 0, .45); opacity: 0; transition: opacity .18s; pointer-events: none; }
+.br-handle::after { content: ""; position: absolute; inset: -14px; }
+[data-mouse="free"][data-hover] .br-handle { opacity: 1; pointer-events: auto; }
+.br-nw, .br-sw { left: max(2px, calc(var(--br-inset-x) - 2px)); }
+.br-ne, .br-se { right: max(2px, calc(var(--br-inset-x) - 2px)); }
+.br-nw, .br-ne { top: max(2px, calc(var(--br-inset-y) - 2px)); }
+.br-sw, .br-se { bottom: max(2px, calc(var(--br-inset-y) - 2px)); }
+.br-nw, .br-se { cursor: nwse-resize; }
+.br-ne, .br-sw { cursor: nesw-resize; }
+
+.br-message { position: absolute; left: 50%; top: 44%; translate: -50% -50%; width: min(56%, 300px); padding: 10px 14px; border-radius: 10px; background: rgba(20, 22, 28, .9); color: #fff; font: 13px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; text-align: center; pointer-events: none; }
+.br-message[hidden] { display: none; }
+.br-crash { background: #8d1f2b; color: #fff; padding: 14px; font: 14px/1.4 system-ui, sans-serif; }

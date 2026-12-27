@@ -1,0 +1,30 @@
+id: "@misch/ambience"
+icon: PiCampfireFill
+metadata:
+  displayName: Ambience
+  description: Rain, thunderstorms, a crackling fire and calm music to mix as you like, with scenes, a sleep timer and your own sounds. Plays on, whatever window is open.
+  tags: [music, sound, relax, rain, overlay]
+
+loader: ThirdParty
+preset: Overlay
+instances: Single
+lazy: false
+
+html: !include index.html
+js: !include index.js
+css: !include index.css
+
+settings:
+  - group:
+      label: Look
+      items:
+        - { type: select, key: theme, label: Colours, defaultValue: scene, options: [{ value: scene, label: Follow the sounds }, { value: dark, label: Always dark }, { value: light, label: Always light }] }
+        - { type: range, key: size, label: Size (%), defaultValue: 100, min: 70, max: 160, step: 5 }
+        - { type: range, key: idleOpacity, label: Opacity while the mouse is elsewhere (%), defaultValue: 100, min: 15, max: 100, step: 5 }
+        - { type: switch, key: animate, label: "Animated picture (rain, fire, lightning)", defaultValue: true }
+  - group:
+      label: Behaviour
+      items:
+        - { type: select, key: layer, label: Layer, defaultValue: top, options: [{ value: top, label: Always on top }, { value: desktop, label: "On the desktop, behind windows" }] }
+        - { type: switch, key: locked, label: Lock position, defaultValue: false }
+        - { type: switch, key: resume, label: Continue after a restart, description: "If sound was on when Seelen closed, one click on the widget continues it. Seelen does not let widgets start sound without a click.", defaultValue: true }

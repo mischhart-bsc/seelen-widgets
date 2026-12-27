@@ -1,0 +1,22 @@
+{
+  "name": "seelen-widgets",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "photo-frame",
+    "lyrics",
+    "ambience"
+  ],
+  "scripts": {
+    "check": "npm run check --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run build && npm test --workspaces"
+  },
+  "devDependencies": {
+    "@seelen-ui/lib": "^2.8.12",
+    "@tauri-apps/api": "^2.13.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

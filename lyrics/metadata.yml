@@ -1,0 +1,41 @@
+id: "@misch/lyrics"
+icon: PiMicrophoneStageFill
+metadata:
+  displayName: Lyrics
+  description: Shows synced lyrics of the current song on top of all windows, for Spotify and any other player that reports to Windows. Title, artist and length are sent to lrclib.net to find the lyrics.
+  tags: [music, lyrics, spotify, overlay]
+
+loader: ThirdParty
+preset: Overlay
+instances: Single
+lazy: false
+
+html: !include index.html
+js: !include index.js
+css: !include index.css
+
+settings:
+  - group:
+      label: Look
+      items:
+        - { type: select, key: style, label: Style, defaultValue: outline, options: [{ value: outline, label: Outline }, { value: glass, label: Glass bar }, { value: neon, label: Neon }, { value: paper, label: Paper }] }
+        - { type: select, key: lines, label: Lines, defaultValue: "2", options: [{ value: "1", label: Current only }, { value: "2", label: Current and next }, { value: "3", label: "Previous, current and next" }] }
+        - { type: select, key: align, label: Alignment, defaultValue: center, options: [{ value: center, label: Centre }, { value: left, label: Left }, { value: right, label: Right }] }
+        - { type: switch, key: fill, label: Colour the line in while it is sung, defaultValue: true }
+        - { type: text, key: font, label: Font, description: "Name of an installed font, for example Georgia. Leave empty for the default.", defaultValue: "" }
+        - { type: switch, key: ownColors, label: Use custom colours, defaultValue: false }
+        - { type: color, key: textColor, label: Text colour, defaultValue: "#ffffff", dependencies: [ownColors] }
+        - { type: color, key: highlightColor, label: Highlight colour, defaultValue: "#ffd84d", dependencies: [ownColors] }
+        - { type: range, key: opacity, label: Opacity, defaultValue: 100, min: 20, max: 100, step: 5 }
+  - group:
+      label: Song
+      items:
+        - { type: number, key: offset, label: Timing (seconds), description: "Positive numbers show the lyrics earlier, negative ones later.", defaultValue: 0, min: -10, max: 10, step: 0.05 }
+        - { type: select, key: source, label: Player, defaultValue: spotify, options: [{ value: spotify, label: Prefer Spotify }, { value: any, label: Whatever is playing }] }
+        - { type: select, key: paused, label: When paused, defaultValue: hide, options: [{ value: hide, label: Hide after a few seconds }, { value: show, label: Keep showing }] }
+        - { type: select, key: missing, label: Without lyrics, defaultValue: title, options: [{ value: title, label: Show the title briefly }, { value: hide, label: Show nothing }] }
+  - group:
+      label: Behaviour
+      items:
+        - { type: select, key: layer, label: Layer, defaultValue: top, options: [{ value: top, label: Always on top }, { value: desktop, label: "On the desktop, behind windows" }] }
+        - { type: select, key: mouse, label: Mouse, defaultValue: free, options: [{ value: free, label: Move and resize }, { value: locked, label: Locked }, { value: ghost, label: "Click-through, fades on hover" }] }

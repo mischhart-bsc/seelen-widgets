@@ -1,0 +1,48 @@
+id: "@misch/bilderrahmen"
+icon: PiHeartFill
+metadata:
+  displayName: Photo Frame
+  description: Shows photos from a folder in 22 hand-drawn frames, 8 of them heart-shaped, or in your own PNG frames. Right-click the frame for its menu.
+  tags: [photos, slideshow, frame]
+
+loader: ThirdParty
+preset: Overlay
+instances: Multiple
+lazy: false
+
+html: !include index.html
+js: !include index.js
+css: !include index.css
+
+settings:
+  - group:
+      label: Photos
+      items:
+        - { type: select, key: library, label: Folder, defaultValue: Pictures, options: [{ value: Pictures, label: Pictures }, { value: Downloads, label: Downloads }, { value: Documents, label: Documents }, { value: Desktop, label: Desktop }] }
+        - { type: text, key: album, label: Album, description: "Name of the subfolder, for example Album or Holidays/2024. Leave empty for all photos.", defaultValue: Album }
+        - { type: number, key: seconds, label: Change photo after (seconds), defaultValue: 60, min: 3, max: 86400, step: 1 }
+        - { type: select, key: order, label: Order, description: "Memories first starts with photos taken around this day in earlier years (date in the file name).", defaultValue: random, options: [{ value: random, label: Random }, { value: memories, label: Memories first }, { value: name, label: By name }] }
+        - { type: select, key: transition, label: Transition, defaultValue: fade, options: [{ value: fade, label: Fade }, { value: zoom, label: Zoom in }, { value: none, label: None }] }
+        - { type: range, key: focus, label: Crop position, description: "What stays visible when a photo is cropped: 0 = top edge, 100 = bottom edge.", defaultValue: 35, min: 0, max: 100, step: 5 }
+  - group:
+      label: Frame
+      items:
+        - { type: select, key: frame, label: Design, description: "Your own PNG frames from Pictures\\Frames appear in the right-click menu.", defaultValue: scherenschnitt, options: %FRAMES% }
+        - { type: select, key: frameCycle, label: Rotate designs, defaultValue: "off", options: [{ value: "off", label: "Off" }, { value: hearts-daily, label: A different heart every day }, { value: all-daily, label: A different frame every day }, { value: hearts-photo, label: A different heart with every photo }, { value: all-photo, label: A different frame with every photo }] }
+        - { type: switch, key: ownColor, label: Use custom colour, defaultValue: false }
+        - { type: color, key: accent, label: Custom colour, defaultValue: "#c8405d", dependencies: [ownColor] }
+        - { type: select, key: ratio, label: Format of rectangular frames, defaultValue: photo, options: [{ value: photo, label: Same as photo }, { value: square, label: Square }, { value: portrait, label: "Portrait 3:4" }, { value: landscape, label: "Landscape 4:3" }, { value: wide, label: "Wide 16:9" }] }
+        - { type: range, key: tilt, label: Tilt (degrees), defaultValue: 0, min: -20, max: 20, step: 1 }
+        - { type: range, key: shadow, label: Shadow, defaultValue: 70, min: 0, max: 100, step: 5 }
+        - { type: range, key: opacity, label: Opacity, defaultValue: 100, min: 20, max: 100, step: 5 }
+        - { type: select, key: motion, label: Motion, defaultValue: frame, options: [{ value: frame, label: Lights and neon only }, { value: all, label: Lights and photo }, { value: "off", label: None }] }
+  - group:
+      label: Caption
+      items:
+        - { type: select, key: captionMode, label: Show, defaultValue: none, options: [{ value: none, label: Nothing }, { value: text, label: Custom text }, { value: date, label: Date taken }, { value: album, label: Folder name }] }
+        - { type: text, key: captionText, label: Custom text, defaultValue: "", maxLength: 60 }
+  - group:
+      label: Behaviour
+      items:
+        - { type: select, key: layer, label: Layer, defaultValue: top, options: [{ value: top, label: Always on top }, { value: desktop, label: "On the desktop, behind windows" }] }
+        - { type: select, key: mouse, label: Mouse, defaultValue: free, options: [{ value: free, label: Move and resize }, { value: locked, label: Locked }, { value: ghost, label: "Click-through, fades on hover" }] }

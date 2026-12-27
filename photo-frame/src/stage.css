@@ -1,0 +1,17 @@
+.br-tilt { position: absolute; inset: 0; margin: auto; flex: none; }
+.br-layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; display: block; pointer-events: none; }
+.br-defs { position: absolute; width: 0; height: 0; }
+.br-photo { position: absolute; overflow: hidden; background: var(--br-pale, #eee); }
+.br-slide { position: absolute; inset: 0; }
+.br-slide canvas { position: absolute; max-width: none; max-height: none; display: block; }
+.br-caption { position: absolute; translate: -50% -50%; white-space: nowrap; line-height: 1.3; pointer-events: none; }
+
+.br-drift { animation: br-drift 40s ease-in-out infinite alternate; }
+.br-animated .br-flicker { animation: br-flicker 9s infinite; }
+.br-animated .twinkle { animation: br-twinkle 3.6s ease-in-out infinite; }
+.br-animated .twinkle-1 { animation-delay: -1.2s; }
+.br-animated .twinkle-2 { animation-delay: -2.4s; }
+@keyframes br-drift { to { transform: scale(1.09); } }
+@keyframes br-twinkle { 50% { opacity: .38; } }
+@keyframes br-flicker { 0%, 93%, 95.5%, 97%, 100% { opacity: 1; } 94%, 96.2% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .br-drift, .br-animated * { animation: none !important; } }

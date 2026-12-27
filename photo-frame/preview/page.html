@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo Frame preview</title>
+<meta name="claude:search" content="Preview of 22 drawn photo frames for a desktop widget: heart shapes, romantic frames and classics. You hang a frame on a teal wall, drag it around, change colour, tilt, size and caption, and try your own photo or your own transparent PNG frame.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#2f6268;--deep:#1c4247;--ink:#f6fbf8;--soft:#c5dcd9;--sun:#ffcf5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:36px;hyphens:auto}h2{font-size:28px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*STAGE*/
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:min(760px,94vh)}
+#wall{position:relative;overflow:hidden;min-height:440px;background:repeating-linear-gradient(90deg,#0000 0 46px,#ffffff0a 46px 92px),var(--wall)}
+#wall::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:#f2ede1;box-shadow:inset 0 5px #fff,inset 0 -5px #cfc7b6;pointer-events:none}
+#frame{position:absolute;translate:-50% -52%;cursor:grab;touch-action:none;user-select:none}
+#frame:active{cursor:grabbing}
+.panel{background:var(--deep);padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+.panel p{margin:0;color:var(--soft)}
+.row{display:grid;gap:6px}
+.row>span,.check{font-weight:600}
+.panel input[type=text]{width:100%;height:44px;padding:0 12px;border:2px solid #5f8f93;border-radius:8px;background:#123236;font-size:16px}
+.panel input[type=range]{width:100%;height:28px;accent-color:var(--sun)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input[type=checkbox]{width:22px;height:22px;accent-color:var(--sun)}
+.check input[type=color]{margin-left:auto;width:58px;height:40px;padding:2px;border:2px solid #5f8f93;border-radius:8px;background:none}
+.pick{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:var(--sun);color:#1d2a20;font-weight:600;cursor:pointer}
+.plain{background:none;border:2px solid #5f8f93;color:var(--ink)}
+.pick:focus-within{outline:3px solid #fff;outline-offset:3px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+@media(max-width:760px){.top{grid-template-columns:1fr}#wall{min-height:min(105vw,520px)}}
+</style>
+<main>
+<section class="top">
+  <div id="wall"><div id="frame" aria-label="Selected frame, drag to move"></div></div>
+  <div class="panel">
+    <h1 id="name">Paper cut</h1>
+    <p id="note">Drag the frame across the wall. The painted photo is only a sample.</p>
+    <label class="pick">Use your own photo<input type="file" id="photo" accept="image/*"></label>
+    <label class="pick plain">Try a PNG frame<input type="file" id="pngframe" accept="image/png,image/webp"></label>
+    <label class="row"><span>Caption</span><input type="text" id="caption" maxlength="60" placeholder="For example: Summer 2026"></label>
+    <div class="check"><input type="checkbox" id="own"><label for="own">Custom colour</label><input type="color" id="color" value="#17140f" aria-label="Pick a colour"></div>
+    <label class="row"><span>Size</span><input type="range" id="size" min="35" max="100" value="88"></label>
+    <label class="row"><span>Tilt</span><input type="range" id="tilt" min="-20" max="20" value="0"></label>
+    <label class="row"><span>Shadow</span><input type="range" id="shade" min="0" max="100" value="70"></label>
+  </div>
+</section>
+<style>
+.list{padding:44px clamp(16px,4vw,48px) 0;max-width:1336px;margin:auto}
+.list:last-child{padding-bottom:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,44%),1fr));gap:18px;margin-top:18px}
+.grid button{border:3px solid #0000;border-radius:14px;background:#ffffff12;padding:10px 10px 14px;cursor:pointer;display:block;font-weight:600}
+.grid button:hover{background:#ffffff22}
+.grid button[aria-pressed=true]{border-color:var(--sun)}
+.view{position:relative;display:block;aspect-ratio:1;margin-bottom:8px}
+</style>
+<section class="list"><h2>Hearts</h2><div class="grid" id="hearts"></div></section>
+<section class="list"><h2>Romantic</h2><div class="grid" id="romantic"></div></section>
+<section class="list"><h2>Classic</h2><div class="grid" id="classics"></div></section>
+</main>
+<script>/*APP*/</script>
+</body>
+</html>

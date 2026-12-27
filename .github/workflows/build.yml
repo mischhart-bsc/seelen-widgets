@@ -1,0 +1,33 @@
+# Tests every change. A tag such as ambience-v1.0.0 also creates a release with that widget.
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["*-v*"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Create the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          widget="${TAG%-v*}"
+          test -d "$widget"
+          cp LICENSE "$widget/README.txt" "$widget/dist/"
+          (cd "$widget/dist" && zip -r "$GITHUB_WORKSPACE/$TAG.zip" .)
+          gh release create "$TAG" "$TAG.zip" --title "$TAG" --notes "Unpack it and follow README.txt."
