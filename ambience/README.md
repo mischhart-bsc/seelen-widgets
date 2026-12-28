@@ -19,4 +19,6 @@ Rain, thunderstorms, a crackling fire and calm music to mix as you like. It play
 
 After each start of Seelen UI, the widget needs one click before it may play. Seelen UI does not let widgets start sound by themselves.
 
-Keep the `sounds` folder next to the widget's other files. Authors and licences of the recordings are listed in [SOUND-CREDITS.txt](SOUND-CREDITS.txt).
+The version from the Releases page contains the recordings: keep the `sounds` folder next to the widget's other files. The version from the Seelen marketplace downloads each recording once from this repository, at the fixed tag `ambience-v1.0.0`, and then plays it without internet.
+
+Authors and licences of the recordings are listed in [SOUND-CREDITS.txt](SOUND-CREDITS.txt).

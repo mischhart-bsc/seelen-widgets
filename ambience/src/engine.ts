@@ -95,6 +95,7 @@ export class Engine {
   async play(): Promise<void> {
     this.#playing = true;
     clearTimeout(this.#sleep);
+    for (const channel of this.#channels.values()) channel.failed = false; // perhaps the internet is back
     const ctx = (this.#ctx ??= this.#create());
     this.#nextStrike = ctx.currentTime + between(3, 8);
     this.#timer ??= setInterval(() => this.#tick(), TICK_MS);
@@ -309,6 +310,7 @@ export class Engine {
     try {
       buffer = await (this.#strike ?? this.#prepareStrike());
     } catch {
+      this.#strike = null; // the next strike tries again
       return;
     }
     this.#strike = this.#prepareStrike();

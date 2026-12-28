@@ -1,6 +1,8 @@
 import type { Sound } from "./catalog";
 
 const STORE = "sounds";
+/** Recordings of the widget that were downloaded once. */
+const DOWNLOADS = "downloads";
 /** Longer files are cut: 4 minutes are looped at most. */
 const LIMITS: [RegExp, number][] = [[/\.(mp3|ogg|opus)$/i, 5e6], [/\.wav$/i, 45e6]];
 const MAX_BYTES = 45e6;
@@ -12,17 +14,28 @@ const done = <T>(request: IDBRequest<T>) => new Promise<T>((resolve, reject) => 
   request.onerror = () => reject(request.error);
 });
 
-/** The user's own recordings, copied into the widget's storage. */
+/** The user's own recordings and the downloaded ones, kept in the widget's storage. */
 export class OwnSounds {
   #db: Promise<IDBDatabase> | null = null;
 
-  #store(mode: IDBTransactionMode): Promise<IDBObjectStore> {
+  #store(mode: IDBTransactionMode, name = STORE): Promise<IDBObjectStore> {
     this.#db ??= (() => {
-      const request = indexedDB.open("misch-ambience", 1);
-      request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "id" });
+      const request = indexedDB.open("misch-ambience", 2);
+      request.onupgradeneeded = () => {
+        for (const store of [STORE, DOWNLOADS]) if (!request.result.objectStoreNames.contains(store)) request.result.createObjectStore(store, { keyPath: "id" });
+      };
       return done(request);
     })();
-    return this.#db.then((db) => db.transaction(STORE, mode).objectStore(STORE));
+    return this.#db.then((db) => db.transaction(name, mode).objectStore(name));
+  }
+
+  /** A recording from the last download, otherwise from `load`; without storage it is loaded every time. */
+  async downloaded(id: string, load: () => Promise<ArrayBuffer>): Promise<ArrayBuffer> {
+    const stored = await this.#store("readonly", DOWNLOADS).then((s) => done(s.get(id))).catch(() => undefined) as Entry | undefined;
+    if (stored) return stored.bytes;
+    const bytes = await load();
+    await this.#store("readwrite", DOWNLOADS).then((s) => done(s.put({ id, name: id, bytes } satisfies Entry))).catch((error) => console.warn("[Ambience] download not kept", error));
+    return bytes;
   }
 
   async list(): Promise<Sound[]> {

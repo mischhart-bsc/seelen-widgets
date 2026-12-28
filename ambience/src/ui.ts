@@ -9,6 +9,12 @@ export const BIG = { w: 348, h: 580 };
 type Tab = "scenes" | "mixer" | "more";
 const TABS: [Tab, string][] = [["scenes", "Scenes"], ["mixer", "Mixer"], ["more", "More"]];
 
+const CREDITS = [
+  "Soft rain and part of the downpour by alex36917, distant storm by digifishmusic, waves by Luftrum: Creative Commons Attribution. Train by SDLx: CC BY 3.0. All were cut and adjusted.",
+  "The others are CC0 or public domain: jmbphilmes, 16FThumaF, hifijohn, INNORECORDS, jorge0000, felix.blume, gluckose, hargissssound, askeseverin, Kinoton, kvgarlic, C_Rogers, Falcet, o_ciz, ezwa and Lisa Redfern.",
+  "Links and licences: github.com/mischhart-bsc/seelen-widgets, file ambience/SOUND-CREDITS.txt",
+];
+
 const ICONS = {
   play: "M8 5.5v13l11-6.5z", pause: "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z",
   open: "M5 9l7 7 7-7-1.6-1.6L12 12.8 6.6 7.4z", close: "M5 15l7-7 7 7-1.6 1.6L12 11.2l-5.4 5.4z",
@@ -256,6 +262,7 @@ export class Ui {
       choice("Movement", "How much each sound swells, fades and wanders by itself.", s.variation, [["Steady", 0], ["Gentle", 0.25], ["Natural", 0.5], ["Lively", 1]], (variation) => change({ variation })),
       choice<State["others"]>("When other music plays", "", s.others, [["Play on", "keep"], ["Quieter", "quieter"], ["Pause", "pause"]], (others) => change({ others })),
       choice("New scene every", "", s.wander, [["Never", 0], ["15 min", 15], ["30 min", 30], ["60 min", 60]], (wander) => change({ wander })),
+      h("section", { class: "am-credits" }, h("h2", { text: "Recordings" }), ...CREDITS.map((text) => h("p", { text }))),
     ];
   }
 }

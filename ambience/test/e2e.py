@@ -172,7 +172,8 @@ if __name__ == "__main__":
     own = [k for k in saved(page)["levels"] if k.startswith("own-")]; ok(len(own) == 1, "and plays")
     for other in [k for k in saved(page)["levels"] if k not in own]:
         name = next(s for s in page.evaluate("[...document.querySelectorAll('.am-row[data-on] .am-toggle')].map(e => e.textContent)") if s != "my cat"); page.locator(".am-row", has_text=name).locator("button").first.click()
-    page.wait_for_timeout(2500); x = listen(page, 7, "own")[:, 0]; hop = np.array([db(x[i:i + 1200]) for i in range(0, len(x) - 1200, 1200)])
+    page.wait_for_timeout(23000 if any("thunder" in q for q in page.requests) else 2500)  # a last thunder may still roll
+    x = listen(page, 7, "own")[:, 0]; hop = np.array([db(x[i:i + 1200]) for i in range(0, len(x) - 1200, 1200)])
     ok(hop.min() > -60 and np.abs(np.diff(hop)).max() < 4, f"loops without a gap (steps up to {np.abs(np.diff(hop)).max():.1f} dB)")
     again = open_widget(browser, context=page.page.context); tab(again, "Mixer"); ok(again.locator(".am-row", has_text="my cat").count() == 1, "own sound survives a restart"); again.page.close()
     page.locator(".am-row", has_text="my cat").locator(".am-remove").click(); page.wait_for_timeout(400); ok(page.locator(".am-row", has_text="my cat").count() == 0 and not saved(page)["levels"], "own sound deleted")

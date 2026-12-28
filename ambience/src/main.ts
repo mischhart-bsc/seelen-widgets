@@ -17,11 +17,35 @@ const FADE_OUT_MS = 60_000;
 
 interface Player { playing: boolean; umid: string; owner?: { name?: string } }
 
-/** Folder of this widget on the disk; the recordings lie next to its code. */
-function recordingUrl(id: string): string {
+/** The tag never changes, so an installed widget keeps finding the recordings it was made for. */
+const REPOSITORY = "mischhart-bsc/seelen-widgets";
+const TAG = "ambience-v1.0.0";
+const SOURCES = [`https://raw.githubusercontent.com/${REPOSITORY}/${TAG}/ambience/sounds/`, `https://cdn.jsdelivr.net/gh/${REPOSITORY}@${TAG}/ambience/sounds/`];
+
+/** Recording next to the widget's code, or null for the single file from the marketplace. */
+function localRecording(id: string): string | null {
   const path = String((window as unknown as { __SLU_WIDGET: { metadata: { path: string } } }).__SLU_WIDGET.metadata.path).replace(/^\\\\\?\\/, "").replace(/[\\/]metadata\.ya?ml$/i, "");
+  if (/\.(slu|ya?ml)$/i.test(path)) return null;
   const slash = path.includes("\\") ? "\\" : "/";
   return convertFileSrc([path, "sounds", `${id}.ogg`].join(slash));
+}
+
+async function read(url: string): Promise<ArrayBuffer> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  return response.arrayBuffer();
+}
+
+async function download(id: string): Promise<ArrayBuffer> {
+  let problem: unknown;
+  for (const source of SOURCES) {
+    try {
+      return await read(`${source}${id}.ogg`);
+    } catch (error) {
+      problem = error;
+    }
+  }
+  throw problem;
 }
 
 class Ambience {
@@ -43,7 +67,7 @@ class Ambience {
       blocked: (blocked) => { this.#ui.setBlocked(blocked); this.#render(); },
       failed: (sound, error) => {
         console.warn("[Ambience] sound not available", sound.id, error);
-        this.#ui.say(`“${sound.name}” could not be loaded`);
+        this.#ui.say(localRecording("") ? `“${sound.name}” could not be loaded` : `“${sound.name}” needs internet the first time`);
       },
       flash: (strength) => this.#ui.sky.flash(strength),
       tick: () => this.#tick(),
@@ -227,9 +251,12 @@ class Ambience {
 
   async #recording(id: string): Promise<ArrayBuffer> {
     if (id.startsWith("own-")) return this.#store.bytes(id);
-    const response = await fetch(recordingUrl(id));
-    if (!response.ok) throw new Error(`sounds/${id}.ogg: ${response.status}`);
-    return response.arrayBuffer();
+    const local = localRecording(id);
+    if (local) return read(local);
+    return this.#store.downloaded(id, () => {
+      if (!id.startsWith("thunder")) this.#ui.say("Downloading the sounds", 2500); // thunder loads ahead, unnoticed
+      return download(id);
+    });
   }
 
   async #loadOwn(): Promise<void> {

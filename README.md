@@ -32,7 +32,8 @@ You need Seelen UI 2.8.12 or newer.
 
 ## Privacy
 
-- **Photo Frame** and **Ambience** send nothing over the internet.
+- **Photo Frame** uses no internet connection.
+- **Ambience** from the Seelen marketplace downloads each recording once from this repository on GitHub (or jsDelivr, if GitHub cannot be reached). The version from the Releases page contains them and needs no internet.
 - **Lyrics** sends title, artist and length of the current song to [lrclib.net](https://lrclib.net) to find the lyrics.
 
 ## Build it yourself

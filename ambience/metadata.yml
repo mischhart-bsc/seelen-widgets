@@ -2,8 +2,9 @@ id: "@misch/ambience"
 icon: PiCampfireFill
 metadata:
   displayName: Ambience
-  description: Rain, thunderstorms, a crackling fire and calm music to mix as you like, with scenes, a sleep timer and your own sounds. Plays on, whatever window is open.
+  description: Rain, thunderstorms, a crackling fire and calm music to mix as you like, with scenes, a sleep timer and your own sounds. Plays on, whatever window is open. The marketplace version downloads each recording once from GitHub.
   tags: [music, sound, relax, rain, overlay]
+  appTargetVersion: [2, 8, 12]
 
 loader: ThirdParty
 preset: Overlay
